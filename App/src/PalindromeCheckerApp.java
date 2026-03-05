@@ -1,28 +1,20 @@
-/**
- * UC3: Palindrome Check Using String Reverse
- * Palindrome Checker Application
- */
-
-public class UseCase3PalindromeCheckerApp {
+public class PalindromeCheckerApp {
 
     public static void main(String[] args) {
 
-        // Original String
-        String original = "level";
-
-        // Variable to store reversed string
+        String input = "madam";
         String reversed = "";
 
-        // Loop to reverse the string
-        for (int i = original.length() - 1; i >= 0; i--) {
-            reversed = reversed + original.charAt(i);
+        // Reverse the string using loop
+        for (int i = input.length() - 1; i >= 0; i--) {
+            reversed = reversed + input.charAt(i);
         }
 
-        // Compare original and reversed using equals()
-        if (original.equals(reversed)) {
-            System.out.println("The word \"" + original + "\" is a Palindrome.");
+        // Compare original and reversed
+        if (input.equals(reversed)) {
+            System.out.println(input + " is a Palindrome");
         } else {
-            System.out.println("The word \"" + original + "\" is NOT a Palindrome.");
+            System.out.println(input + " is NOT a Palindrome");
         }
     }
 }
