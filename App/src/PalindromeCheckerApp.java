@@ -3,18 +3,27 @@ public class PalindromeCheckerApp {
     public static void main(String[] args) {
 
         String input = "madam";
-        String reversed = "";
 
-        // Reverse the string using loop
-        for (int i = input.length() - 1; i >= 0; i--) {
-            reversed = reversed + input.charAt(i);
+        boolean result = check(input, 0, input.length() - 1);
+
+        System.out.println("Input : " + input);
+        System.out.println("Is Palindrome? : " + result);
+    }
+
+    // Recursive function
+    private static boolean check(String s, int start, int end) {
+
+        // Base condition
+        if (start >= end) {
+            return true;
         }
 
-        // Compare original and reversed
-        if (input.equals(reversed)) {
-            System.out.println(input + " is a Palindrome");
-        } else {
-            System.out.println(input + " is NOT a Palindrome");
+        // Compare characters
+        if (s.charAt(start) != s.charAt(end)) {
+            return false;
         }
+
+        // Recursive call
+        return check(s, start + 1, end - 1);
     }
 }
